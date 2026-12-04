@@ -19,7 +19,7 @@ python -m pip install -r requirements.txt
 python -m pytest
 ```
 
-测试覆盖报告章节与复核声明、内嵌 SVG 和无外链、阈值推荐，以及三类 PII 命中拒绝和位置输出。当前样例运行结果为 6 passed（Python 3.14.3）。断网渲染截图保存在 `screenshots/offline-report.png`；本地文件用 Edge 打开时禁用了 DNS 解析。
+测试覆盖报告章节与复核声明、内嵌 SVG 和无外链、阈值推荐，以及三类 PII 命中拒绝和位置输出。当前样例运行结果为 6 passed（Python 3.14.3）。单命令运行与测试输出截图保存在 `screenshots/cli-output.png`；断网渲染截图保存在 `screenshots/offline-report.png`（本地文件用 Edge 打开时禁用了 DNS 解析）。
 
 ## 输入 JSON
 
