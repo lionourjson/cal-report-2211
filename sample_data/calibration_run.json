@@ -1,0 +1,177 @@
+{
+  "source": {
+    "data_classification": "虚构合成数据；无真实个人或企业记录",
+    "cutoff_date": "2026-11-30",
+    "code_version": "cal-report-v1.0.0",
+    "random_seed": 2211
+  },
+  "health": {
+    "current": {
+      "auc": 0.742,
+      "ks": 0.381
+    },
+    "candidate": {
+      "auc": 0.781,
+      "ks": 0.416
+    },
+    "decile_churn": [
+      {
+        "decile": "D1",
+        "current_rate": 0.42,
+        "candidate_rate": 0.45,
+        "ci_low": 0.39,
+        "ci_high": 0.48,
+        "candidate_ci_low": 0.42,
+        "candidate_ci_high": 0.48
+      },
+      {
+        "decile": "D2",
+        "current_rate": 0.35,
+        "candidate_rate": 0.37,
+        "ci_low": 0.32,
+        "ci_high": 0.41,
+        "candidate_ci_low": 0.34,
+        "candidate_ci_high": 0.4
+      },
+      {
+        "decile": "D3",
+        "current_rate": 0.31,
+        "candidate_rate": 0.32,
+        "ci_low": 0.28,
+        "ci_high": 0.36,
+        "candidate_ci_low": 0.29,
+        "candidate_ci_high": 0.35
+      },
+      {
+        "decile": "D4",
+        "current_rate": 0.27,
+        "candidate_rate": 0.28,
+        "ci_low": 0.24,
+        "ci_high": 0.32,
+        "candidate_ci_low": 0.25,
+        "candidate_ci_high": 0.31
+      },
+      {
+        "decile": "D5",
+        "current_rate": 0.23,
+        "candidate_rate": 0.23,
+        "ci_low": 0.2,
+        "ci_high": 0.27,
+        "candidate_ci_low": 0.2,
+        "candidate_ci_high": 0.26
+      },
+      {
+        "decile": "D6",
+        "current_rate": 0.19,
+        "candidate_rate": 0.18,
+        "ci_low": 0.15,
+        "ci_high": 0.22,
+        "candidate_ci_low": 0.15,
+        "candidate_ci_high": 0.21
+      },
+      {
+        "decile": "D7",
+        "current_rate": 0.15,
+        "candidate_rate": 0.14,
+        "ci_low": 0.11,
+        "ci_high": 0.18,
+        "candidate_ci_low": 0.11,
+        "candidate_ci_high": 0.17
+      },
+      {
+        "decile": "D8",
+        "current_rate": 0.11,
+        "candidate_rate": 0.1,
+        "ci_low": 0.07,
+        "ci_high": 0.13,
+        "candidate_ci_low": 0.07,
+        "candidate_ci_high": 0.13
+      },
+      {
+        "decile": "D9",
+        "current_rate": 0.08,
+        "candidate_rate": 0.07,
+        "ci_low": 0.04,
+        "ci_high": 0.1,
+        "candidate_ci_low": 0.04,
+        "candidate_ci_high": 0.1
+      },
+      {
+        "decile": "D10",
+        "current_rate": 0.05,
+        "candidate_rate": 0.04,
+        "ci_low": 0.02,
+        "ci_high": 0.07,
+        "candidate_ci_low": 0.01,
+        "candidate_ci_high": 0.07
+      }
+    ],
+    "threshold_scan": [
+      {
+        "threshold": 0.45,
+        "coverage": 0.72,
+        "precision": 0.61,
+        "score": 0.655
+      },
+      {
+        "threshold": 0.55,
+        "coverage": 0.58,
+        "precision": 0.7,
+        "score": 0.708
+      },
+      {
+        "threshold": 0.65,
+        "coverage": 0.41,
+        "precision": 0.78,
+        "score": 0.704
+      }
+    ],
+    "quality_issues": [
+      "合成样本量有限，分群指标只用于流程演示。",
+      "两个子项存在约 4% 的缺失值，正式校准前需核实缺失机制。"
+    ]
+  },
+  "matching": {
+    "current": {
+      "ndcg_at_10": 0.621,
+      "precision_at_k": 0.44,
+      "supply_coverage": 0.68,
+      "gini": 0.37,
+      "new_member_exposure": 0.29
+    },
+    "candidate": {
+      "ndcg_at_10": 0.674,
+      "precision_at_k": 0.49,
+      "supply_coverage": 0.74,
+      "gini": 0.33,
+      "new_member_exposure": 0.36
+    },
+    "ablation": [
+      {
+        "feature": "近期互动频率",
+        "ndcg_at_10": 0.638,
+        "delta": -0.036
+      },
+      {
+        "feature": "行业邻近度",
+        "ndcg_at_10": 0.651,
+        "delta": -0.023
+      },
+      {
+        "feature": "供需时效性",
+        "ndcg_at_10": 0.612,
+        "delta": -0.062
+      }
+    ]
+  },
+  "switch_impact": {
+    "status_change_count": 12,
+    "top10_change_ratio": 0.2,
+    "source": "mock/switch_validation.json"
+  },
+  "conclusions": [
+    "候选健康分权重在该合成样例中提高 AUC 与 KS，可进入分群复核。",
+    "候选匹配权重提高排序质量与供给覆盖，并改善新会员曝光；需同步检查公平性与供给承载。",
+    "阈值 0.55 在覆盖率与精确率之间取得本样例最高综合得分。"
+  ]
+}
